@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+
+# Local-only notes and agent settings
+*.local.*
+.claude/settings.local.json
+/private/
+/privado/
+
+# Build and runtime output
+/bin/
+/dist/
+node_modules/
+coverage/
+*.log
+*.sqlite3
+.DS_Store
