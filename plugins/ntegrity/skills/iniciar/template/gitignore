@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Local settings
+mise.local.toml
+.claude/settings.local.json
+.claude/worktrees/
+
+# Output
+*.log
+.DS_Store

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Refuses a commit that contains a secret.
+set -euo pipefail
+if ! command -v mise >/dev/null; then
+  echo "mise is needed to scan for secrets: https://mise.jdx.dev" >&2
+  exit 1
+fi
+exec mise exec -- gitleaks git --pre-commit --staged --redact --no-banner

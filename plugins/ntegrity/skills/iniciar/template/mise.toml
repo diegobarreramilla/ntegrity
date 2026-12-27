@@ -1,0 +1,30 @@
+# The same commands in every project, whatever the language:
+#   mise run setup | dev | check
+# Tasks fail until they are defined, so an empty check never looks green.
+
+[tools]
+gitleaks = "8.30.1"
+
+[tasks.setup]
+description = "Install the dependencies"
+run = "echo 'Define the setup task in mise.toml' >&2; exit 1"
+
+[tasks.dev]
+description = "Start the app for development"
+run = "echo 'Define the dev task in mise.toml' >&2; exit 1"
+
+[tasks.lint]
+description = "Check style and common mistakes"
+run = "echo 'Define the lint task in mise.toml' >&2; exit 1"
+
+[tasks.types]
+description = "Check the types"
+run = "echo 'Define the types task in mise.toml' >&2; exit 1"
+
+[tasks.test]
+description = "Run the tests"
+run = "echo 'Define the test task in mise.toml' >&2; exit 1"
+
+[tasks.check]
+description = "Everything that must pass before merging"
+depends = ["lint", "types", "test"]

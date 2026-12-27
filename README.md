@@ -10,7 +10,7 @@ measurably helps.
 
 | Path | What it does |
 | --- | --- |
-| `plugins/ntegrity` | Claude Code plugin: the verification gate and four skills |
+| `plugins/ntegrity` | Claude Code plugin: the verification gate and five skills |
 | `scripts/usage-report.py` | Totals your local Claude Code token usage, to compare one period with another |
 | `scripts/statusline.sh` | Status line with context size and plan limits. Needs `jq` |
 | `scripts/check-staged.sh` | Refuses a commit that contains a secret or a private file |
@@ -30,8 +30,12 @@ recognizes common commands and reads their output, so it is a reminder, not
 proof that the change is correct. It never writes to your repository.
 
 **Skills**, written in Spanish: `descubrir` (is this worth building?),
-`especificar` (acceptance criteria), `construir` (verified slices) and `lanzar`
-(release checklist).
+`especificar` (acceptance criteria), `iniciar` (project base), `construir`
+(verified slices) and `lanzar` (release checklist).
+
+**Project base.** `iniciar` picks a stack for each product and adds the same base
+to all of them: [mise](https://mise.jdx.dev) tasks (`setup`, `dev`, `check`), a
+secret scan before each commit, CI and a short agent guide.
 
 ### Measure
 
@@ -41,10 +45,6 @@ scripts/usage-report.py --since 2026-12-27
 
 The report reads the transcripts in `~/.claude/projects` on your machine and
 prints totals only.
-
-## Planned
-
-- A project template with tests and CI already working.
 
 ## Principles
 
