@@ -1,0 +1,6 @@
+{
+  "name": "ntegrity",
+  "description": "Verification gate and product skills for coding agents",
+  "author": { "name": "diegobarreramilla" },
+  "license": "MIT"
+}

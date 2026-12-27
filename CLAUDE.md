@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-This repository holds a personal setup for building software with coding agents. It was first created for a different product idea, which was dropped. There is no build or test suite yet: the hooks, skills and project template listed in the README are planned.
+This repository holds a personal setup for building software with coding agents. It was first created for a different product idea, which was dropped. The README lists what works and what is planned.
 
 ## This repository is public
 
@@ -16,7 +16,9 @@ It is open source (MIT) from day one. Names, code, plans and usage numbers of pr
 git config core.hooksPath .githooks   # once per clone: turns the commit guard on
 scripts/check-staged.sh               # run the guard by hand on what is staged
 scripts/usage-report.py --since DATE  # total local Claude Code usage
-ruff check scripts                    # lint the Python scripts
+python3 -m unittest discover -s tests # test the verification gate
+ruff check .                          # lint
+claude plugin validate .              # check the plugin manifests
 ```
 
 `.githooks/pre-commit` only calls `scripts/check-staged.sh`. The script reads the staged changes and refuses:
@@ -28,6 +30,8 @@ ruff check scripts                    # lint the Python scripts
 It never prints the matched secret or term, so that it does not end up in a log. Keep it that way. If it refuses a commit, fix the content instead of using `--no-verify`.
 
 `scripts/usage-report.py` prints totals only. Keep prompts, file names and project names out of its output.
+
+`plugins/ntegrity/hooks/verify_gate.py` runs in every session, so it must stay fast, never write to the user's repository, and let the turn end on any internal error. The skills are in Spanish; the rest of the repository is in English.
 
 ## Constraints
 

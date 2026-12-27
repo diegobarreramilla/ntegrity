@@ -1,0 +1,12 @@
+{
+  "name": "ntegrity",
+  "description": "A small, measured setup for building software with coding agents",
+  "owner": { "name": "diegobarreramilla" },
+  "plugins": [
+    {
+      "name": "ntegrity",
+      "source": "./plugins/ntegrity",
+      "description": "Verification gate and product skills for coding agents"
+    }
+  ]
+}

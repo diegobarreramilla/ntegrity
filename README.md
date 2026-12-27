@@ -3,27 +3,47 @@
 A personal setup for building software with coding agents, kept only where it
 measurably helps.
 
-> **Status: early.** The usage report and the commit guard work today. The rest
-> is planned.
+> **Status: early.** Everything listed below works today and is still being
+> measured in daily use.
 
 ## What is here
 
 | Path | What it does |
 | --- | --- |
+| `plugins/ntegrity` | Claude Code plugin: the verification gate and four skills |
 | `scripts/usage-report.py` | Totals your local Claude Code token usage, to compare one period with another |
+| `scripts/statusline.sh` | Status line with context size and plan limits. Needs `jq` |
 | `scripts/check-staged.sh` | Refuses a commit that contains a secret or a private file |
+
+### Install the plugin
+
+```text
+/plugin install ntegrity --marketplace diegobarreramilla/ntegrity
+```
+
+It needs Git and Python 3, and has only been tested on Linux.
+
+**Verification gate.** When a turn changes code and no passing test, type check,
+lint or build ran afterwards, Claude is asked once to run one or to say why none
+applies. It compares Git snapshots, so edits made from the shell count too. It
+recognizes common commands and reads their output, so it is a reminder, not
+proof that the change is correct. It never writes to your repository.
+
+**Skills**, written in Spanish: `descubrir` (is this worth building?),
+`especificar` (acceptance criteria), `construir` (verified slices) and `lanzar`
+(release checklist).
+
+### Measure
 
 ```sh
 scripts/usage-report.py --since 2026-12-27
 ```
 
 The report reads the transcripts in `~/.claude/projects` on your machine and
-prints totals only. It needs Python 3 and nothing else.
+prints totals only.
 
 ## Planned
 
-- Hooks that format, lint and test what an agent changes.
-- Skills to discover, specify, build and launch a product.
 - A project template with tests and CI already working.
 
 ## Principles
