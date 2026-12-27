@@ -1,36 +1,36 @@
 # Ntegrity
 
-Two coding agents finish their work. Both pass their tests, Git merges them
-without a conflict, and the result is broken.
+A personal setup for building software with coding agents, kept only where it
+measurably helps.
 
-Ntegrity aims to catch that while the agents are still working, and to speak
-only when it can prove the breakage.
+> **Status: early.** The usage report and the commit guard work today. The rest
+> is planned.
 
-> **Status: research.** There is nothing to install yet. We are first measuring
-> how often this happens in real repositories.
+## What is here
 
-## The idea
+| Path | What it does |
+| --- | --- |
+| `scripts/usage-report.py` | Totals your local Claude Code token usage, to compare one period with another |
+| `scripts/check-staged.sh` | Refuses a commit that contains a secret or a private file |
 
-```text
-Agent A: getUser() now returns null when there is no user
-Agent B: adds an endpoint that expects getUser() to throw
-
-A alone: passes    B alone: passes    Git merge: clean    A + B: broken
+```sh
+scripts/usage-report.py --since 2026-12-27
 ```
 
-1. Take a snapshot of each worktree without touching its files, branch or index.
-2. Combine the snapshots in a temporary copy.
-3. Run the project's own compiler and tests on A, on B, and on A + B.
-4. Report only what fails in A + B and passes in each one alone.
+The report reads the transcripts in `~/.claude/projects` on your machine and
+prints totals only. It needs Python 3 and nothing else.
 
-The verdict comes from running the code, not from a model's opinion.
+## Planned
+
+- Hooks that format, lint and test what an agent changes.
+- Skills to discover, specify, build and launch a product.
+- A project template with tests and CI already working.
 
 ## Principles
 
-- **Local first.** Your code does not leave your machine.
-- **Evidence or silence.** Every warning can be reproduced.
-- **Honest limits.** What was not checked is reported as not verified, never as safe.
-- **Works with your tools.** It is not an IDE, an orchestrator or a code reviewer.
+- **Measure, then keep.** What does not improve cost, time or rework is removed.
+- **Evidence over claims.** Finished means the checks ran and passed.
+- **Small on purpose.** Every instruction and tool costs context.
 
 ## Contributing
 
